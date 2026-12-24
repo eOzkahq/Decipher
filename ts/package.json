@@ -4,6 +4,9 @@
   "description": "TypeScript types and Node.js CLI surface for eOzkahq/Decipher",
   "license": "Apache-2.0",
   "type": "module",
+  "bin": {
+    "decipher-ts": "./src/cli.ts"
+  },
   "exports": {
     ".": "./src/types.ts"
   }

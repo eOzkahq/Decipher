@@ -9,6 +9,8 @@
   <a href="https://github.com/eOzkahq/Decipher/actions"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="CI" /></a>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/CLI-Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/SDK-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/CLI-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/CLI-Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" /></a>
   <a href="https://github.com/eOzkahq/Decipher/issues"><img src="https://img.shields.io/github/issues/eOzkahq/Decipher?style=flat-square&color=22c55e" alt="Issues" /></a>
   <a href="https://github.com/eOzkahq/Decipher/discussions"><img src="https://img.shields.io/github/discussions/eOzkahq/Decipher?style=flat-square&color=d4b23c" alt="Discussions" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-211a57?style=flat-square" alt="License" /></a>
@@ -47,7 +49,7 @@ Developers regularly hit cryptic terminal errors across Git, Docker, `npm`, `pip
 - **Offline-First &amp; Deterministic:** Diagnoses known errors locally with zero internet dependency.
 - **Safety-First:** Fixes are classified by risk (`safe`, `low`, `moderate`, `high`, `critical`) and never execute automatically without explicit user approval.
 - **Zero-Conflict Registry:** Every error signature is a standalone YAML file in `rules/<tool>/<error-id>.yaml`, validated against [schemas/rule.schema.json](./schemas/rule.schema.json) and backed by anonymized fixtures.
-- **Multi-Surface Ecosystem:** Core CLI in **Go**, Python SDK/validator &amp; fuzzy matcher in **Python**, and a **Web Registry &amp; Playground** (with strictly opt-in, privacy-safe rule hit mapping) so contributors can build across languages.
+- **Shared Specification, Multi-Language Platform:** [schemas/rule.schema.json](./schemas/rule.schema.json) + `rules/` + `fixtures/` act as the single source of truth, with independent, zero-bloat implementations in **Go** (primary binary), **Python** (`python/`), **TypeScript** (`ts/`), **Rust** (`rust/`), and a **Web Registry & Playground** (`web/`).
 
 For the full specification, see [docs/PDD.md](./docs/PDD.md).
 
@@ -72,9 +74,11 @@ flowchart LR
 ```text
 Decipher/
 ├── .github/                  # Workflows, issue forms, PR template, CODEOWNERS
-├── cmd/decipher/             # Go CLI entrypoint (Phase 1)
+├── cmd/decipher/             # Go CLI entrypoint (primary standalone binary)
 ├── internal/                 # Go core engine (capture, normalizer, matcher, safety)
-├── python/                   # Python SDK, rule validator & fuzzy matcher
+├── python/                   # Python SDK, rule validator, ReDoS linter & fuzzy matcher
+├── ts/                       # TypeScript / Node.js CLI (npx decipher) & shared types
+├── rust/                     # Rust CLI / TUI implementation
 ├── web/                      # Web registry explorer, rule playground & opt-in analytics
 ├── rules/                    # Standalone YAML error signatures (<tool>/<error-id>.yaml)
 ├── fixtures/                 # Anonymized terminal logs verifying each rule

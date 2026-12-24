@@ -11,7 +11,7 @@
 | Product Category | Developer Tooling |
 | Product Type | Open-Source CLI Utility & Multi-Surface Error Registry |
 | Primary Interface | Command Line / Terminal |
-| Core Languages | Go (CLI & Core Engine), Python (SDK, Validator & Fuzzy/ML Matcher), TypeScript/Web (Registry Explorer & Analytics) |
+| Core Languages | Go (Primary CLI), Python (SDK & Validator), TypeScript (Node CLI & Web), Rust (CLI/TUI) |
 | Registry Format | YAML / JSON |
 | Architecture | Modular, Rule-Driven |
 | Operating Model | Offline-First |
@@ -71,8 +71,12 @@ Decipher introduces a centralized, structured, community-maintained Error Regist
 
 Decipher consists of three core systems plus a multi-surface contributor ecosystem:
 
-1. **Core Engine (`cmd/` + `internal/` in Go, `python/` SDK):**
-   - Input capture, log normalization, error extraction, matching engine, diagnosis, explanation, remediation, safety controls, environment detection, and output formatting (terminal & JSON).
+1. **Core Engines (Shared Specification, Independent Implementations):**
+   - `schemas/rule.schema.json` + `rules/` + `fixtures/` serve as the single, language-agnostic conformance contract.
+   - **Go (`cmd/` + `internal/`):** Primary standalone CLI binary (zero runtime dependencies).
+   - **Python (`python/`):** Companion `pip` SDK, rule validator, ReDoS linter, and fuzzy matcher.
+   - **TypeScript (`ts/`):** `npx`-runnable CLI and shared schema types.
+   - **Rust (`rust/`):** Optional high-performance native CLI and TUI implementation.
 2. **Community Error Registry (`rules/` + `schemas/` + `fixtures/`):**
    - Standalone YAML/JSON definitions under `rules/<tool>/<error-id>.yaml`, validated against `schemas/rule.schema.json` and backed by anonymized fixtures under `fixtures/<tool>/`.
 3. **Web Registry, Playground & Optional Intelligence Layer (`web/`):**

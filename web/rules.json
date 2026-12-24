@@ -1,0 +1,163 @@
+[
+  {
+    "id": "docker-port-already-allocated",
+    "metadata": {
+      "tool": "docker",
+      "category": "networking",
+      "version": "1.0.0",
+      "severity": "error"
+    },
+    "compatibility": {
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ]
+    },
+    "match": {
+      "patterns": [
+        "Bind for .* failed: port is already allocated",
+        "address already in use"
+      ]
+    },
+    "diagnosis": {
+      "title": "Host port is already in use",
+      "cause": "Another running container or local process is already bound to the host port specified in your docker run or compose configuration.\n"
+    },
+    "fixes": [
+      {
+        "title": "Map the container to a different host port",
+        "category": "recommended",
+        "commands": [
+          "docker run -p 8081:80 <image>"
+        ],
+        "risk": "safe"
+      },
+      {
+        "title": "Inspect which container is using the port",
+        "category": "alternative",
+        "commands": [
+          "docker ps --format \"table {{.ID}}\\t{{.Names}}\\t{{.Ports}}\""
+        ],
+        "risk": "safe"
+      }
+    ],
+    "references": [
+      "https://docs.docker.com/engine/network/"
+    ],
+    "tests": {
+      "fixtures": [
+        "fixtures/docker/port-already-allocated.log"
+      ]
+    },
+    "source_file": "rules/docker/port-already-allocated.yaml"
+  },
+  {
+    "id": "git-detached-head",
+    "metadata": {
+      "tool": "git",
+      "category": "branching",
+      "version": "1.0.0",
+      "severity": "warning"
+    },
+    "compatibility": {
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ]
+    },
+    "match": {
+      "patterns": [
+        "You are in 'detached HEAD' state",
+        "HEAD detached at"
+      ]
+    },
+    "diagnosis": {
+      "title": "Detached HEAD state",
+      "cause": "You checked out a specific commit hash, tag, or remote-tracking branch directly instead of a local branch. New commits made here are not attached to any branch.\n"
+    },
+    "fixes": [
+      {
+        "title": "Create a new branch from the current commit",
+        "category": "recommended",
+        "commands": [
+          "git switch -c my-new-branch"
+        ],
+        "risk": "safe"
+      },
+      {
+        "title": "Return to the main branch",
+        "category": "alternative",
+        "commands": [
+          "git switch main"
+        ],
+        "risk": "safe"
+      }
+    ],
+    "references": [
+      "https://git-scm.com/docs/git-switch"
+    ],
+    "tests": {
+      "fixtures": [
+        "fixtures/git/detached-head.log"
+      ]
+    },
+    "source_file": "rules/git/detached-head.yaml"
+  },
+  {
+    "id": "git-push-rejected-fetch-first",
+    "metadata": {
+      "tool": "git",
+      "category": "remote-sync",
+      "version": "1.0.0",
+      "severity": "warning"
+    },
+    "compatibility": {
+      "platforms": [
+        "linux",
+        "windows",
+        "macos"
+      ]
+    },
+    "match": {
+      "patterns": [
+        "rejected.*fetch first",
+        "failed to push some refs"
+      ]
+    },
+    "diagnosis": {
+      "title": "Remote branch is ahead",
+      "cause": "The remote branch contains commits that are missing from your local branch. Git rejects the push to prevent overwriting remote history.\n"
+    },
+    "fixes": [
+      {
+        "title": "Rebase local branch onto remote",
+        "category": "recommended",
+        "commands": [
+          "git pull --rebase origin main",
+          "git push origin main"
+        ],
+        "risk": "low"
+      },
+      {
+        "title": "Merge remote changes into local branch",
+        "category": "alternative",
+        "commands": [
+          "git pull origin main",
+          "git push origin main"
+        ],
+        "risk": "low"
+      }
+    ],
+    "references": [
+      "https://git-scm.com/docs/git-pull"
+    ],
+    "tests": {
+      "fixtures": [
+        "fixtures/git/push-rejected.log"
+      ]
+    },
+    "source_file": "rules/git/push-rejected-fetch-first.yaml"
+  }
+]

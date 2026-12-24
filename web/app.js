@@ -18,6 +18,13 @@ async function init() {
   render();
 }
 
+function createTextNodeElement(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = text;
+  return el;
+}
+
 function render() {
   const query = document.getElementById("search-input").value.trim().toLowerCase();
   const tool = document.getElementById("tool-filter").value;
@@ -39,22 +46,27 @@ function render() {
 
   document.getElementById("rule-count").textContent = `${filtered.length} of ${allRules.length} rule(s)`;
   const grid = document.getElementById("rules-grid");
-  grid.innerHTML = "";
+  grid.replaceChildren();
 
   filtered.forEach((r) => {
     const card = document.createElement("article");
     card.className = "card";
-    const firstCmd = r.fixes?.[0]?.commands?.[0] || "";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+    top.appendChild(createTextNodeElement("span", "tool-pill", r.metadata.tool));
+
     const risk = r.fixes?.[0]?.risk || "safe";
-    card.innerHTML = `
-      <div class="card-top">
-        <span class="tool-pill">${escapeHtml(r.metadata.tool)}</span>
-        <span class="muted">risk: ${escapeHtml(risk)}</span>
-      </div>
-      <h3>${escapeHtml(r.diagnosis.title)}</h3>
-      <p>${escapeHtml(r.diagnosis.cause)}</p>
-      ${firstCmd ? `<div class="cmd">$ ${escapeHtml(firstCmd)}</div>` : ""}
-    `;
+    top.appendChild(createTextNodeElement("span", "muted", `risk: ${risk}`));
+    card.appendChild(top);
+
+    card.appendChild(createTextNodeElement("h3", "", r.diagnosis.title));
+    card.appendChild(createTextNodeElement("p", "", r.diagnosis.cause));
+
+    const firstCmd = r.fixes?.[0]?.commands?.[0] || "";
+    if (firstCmd) {
+      card.appendChild(createTextNodeElement("div", "cmd", `$ ${firstCmd}`));
+    }
     grid.appendChild(card);
   });
 }
@@ -83,14 +95,6 @@ function testPlayground() {
     status.className = "pg-status pg-miss";
     status.textContent = `Invalid regex: ${err.message}`;
   }
-}
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 document.getElementById("pg-pattern").addEventListener("input", testPlayground);

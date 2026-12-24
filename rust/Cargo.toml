@@ -1,0 +1,6 @@
+[package]
+name = "decipher-rs"
+version = "0.1.0-alpha.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "High-performance Rust CLI and TUI implementation for eOzkahq/Decipher"

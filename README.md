@@ -134,14 +134,23 @@ tests:
 
 ---
 
-## CLI Command Surface
+## CLI Command Surface & Quick Start
+
+Run directly from source (Go 1.22+):
 
 ```bash
-decipher explain "permission denied"
-decipher diagnose --file error.log --verbose
-docker build . 2>&1 | decipher explain --format json
-decipher validate rules/git/push-rejected-fetch-first.yaml
-decipher test rules/git/
+# Explain a terminal error directly
+go run ./cmd/decipher explain "You are in 'detached HEAD' state"
+
+# Analyze an error log file
+go run ./cmd/decipher explain --file fixtures/git/push-rejected.log
+
+# Pipe stderr directly into Decipher
+docker run -p 8080:80 nginx 2>&1 | go run ./cmd/decipher explain
+
+# Machine-readable JSON output & rule listing
+go run ./cmd/decipher explain --format json --file fixtures/docker/port-already-allocated.log
+go run ./cmd/decipher list
 ```
 
 ---
@@ -159,9 +168,11 @@ decipher test rules/git/
 
 ---
 
-## Contributing
+## Contributing & Community
 
-Contributions are welcome across the YAML rule registry, Go CLI, Python tooling, and Web frontend. See [CONTRIBUTING.md](./CONTRIBUTING.md) for issue assignment rules, branch setup, and pull request requirements.
+If you find **Decipher** useful, consider giving the repo a **star** or **forking** it to add your favorite error rules.
+
+Contributions are welcome across the YAML rule registry, Go CLI, Python tooling, and Web frontend. See [CONTRIBUTING.md](./CONTRIBUTING.md) for issue assignment rules, branch setup, and pull request requirements, and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for community standards.
 
 ---
 

@@ -64,10 +64,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Go tests (if initialized)
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Run Go tests and build CLI
         run: |
-          if [ -f "go.mod" ]; then
-            go test ./...
-          else
-            echo "No go.mod yet; skipping Go test suite."
-          fi
+          go test -v ./...
+          go build ./cmd/decipher

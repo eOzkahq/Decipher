@@ -1,0 +1,31 @@
+name: eOzka Maintenance
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: read
+
+jobs:
+  waiting-on-author:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 6 * * *'
+    uses: eOzkahq/.github/.github/workflows/eozka-waiting-on-author.yml@main
+    secrets:
+      EOZKA_BOT_APP_ID: ${{ secrets.EOZKA_BOT_APP_ID }}
+      EOZKA_BOT_PRIVATE_KEY: ${{ secrets.EOZKA_BOT_PRIVATE_KEY }}
+
+  dashboard:
+    needs: [waiting-on-author]
+    if: always()
+    uses: eOzkahq/.github/.github/workflows/eozka-dashboard.yml@main
+    secrets:
+      EOZKA_BOT_APP_ID: ${{ secrets.EOZKA_BOT_APP_ID }}
+      EOZKA_BOT_PRIVATE_KEY: ${{ secrets.EOZKA_BOT_PRIVATE_KEY }}

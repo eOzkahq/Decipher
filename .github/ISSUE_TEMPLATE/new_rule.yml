@@ -1,0 +1,33 @@
+name: New Error Rule
+description: Propose or submit a new error signature under rules/<tool>/<error-id>.yaml
+title: "feat(rules): add <tool>/<error-id>"
+labels: ["type:rule", "good first issue", "status:needs-triage"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool / Ecosystem
+      placeholder: "git, docker, npm, pip, linux"
+    validations:
+      required: true
+  - type: input
+    id: error_id
+    attributes:
+      label: Rule ID
+      placeholder: "detached-head"
+    validations:
+      required: true
+  - type: textarea
+    id: sample_log
+    attributes:
+      label: Anonymized Sample Terminal Log
+      description: Paste the exact terminal error output (remove any tokens, emails, or local paths).
+    validations:
+      required: true
+  - type: textarea
+    id: cause_and_fix
+    attributes:
+      label: Plain-English Cause & Copy-Paste Fix
+      description: Explain why this happens and the exact safe command(s) to resolve it.
+    validations:
+      required: true

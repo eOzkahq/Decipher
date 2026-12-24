@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new matcher capability, shell hook, or CLI feature for eOzkahq/Decipher
+title: "feat(scope): <short summary>"
+labels: ["type:feature", "status:needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What gap or workflow does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Technical Specification
+      description: Proposed behavior, CLI flags, or schema changes.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance Criteria
+      value: |
+        - [ ] Unit or fixture tests added and passing
+        - [ ] Documentation updated

@@ -1,0 +1,45 @@
+id: git-push-rejected-fetch-first
+
+metadata:
+  tool: git
+  category: remote-sync
+  version: 1.0.0
+  severity: warning
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "rejected.*fetch first"
+    - "failed to push some refs"
+
+diagnosis:
+  title: Remote branch is ahead
+  cause: >
+    The remote branch contains commits that are missing from your local branch.
+    Git rejects the push to prevent overwriting remote history.
+
+fixes:
+  - title: Rebase local branch onto remote
+    category: recommended
+    commands:
+      - git pull --rebase origin main
+      - git push origin main
+    risk: low
+  - title: Merge remote changes into local branch
+    category: alternative
+    commands:
+      - git pull origin main
+      - git push origin main
+    risk: low
+
+references:
+  - https://git-scm.com/docs/git-pull
+
+tests:
+  fixtures:
+    - fixtures/git/push-rejected.log

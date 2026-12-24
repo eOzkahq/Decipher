@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/eOzkahq/Decipher/schemas/rule.schema.json",
+  "title": "Decipher Error Rule v1",
+  "type": "object",
+  "required": ["id", "metadata", "compatibility", "match", "diagnosis", "fixes", "tests"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["tool", "category", "version", "severity"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "severity": { "type": "string", "enum": ["info", "warning", "error", "critical"] }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["platforms"],
+      "additionalProperties": false,
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "enum": ["linux", "windows", "macos"] }
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "required": ["patterns"],
+      "additionalProperties": false,
+      "properties": {
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "diagnosis": {
+      "type": "object",
+      "required": ["title", "cause"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "cause": { "type": "string", "minLength": 1 },
+        "details": { "type": "string" }
+      }
+    },
+    "fixes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "commands", "risk"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "commands": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "risk": {
+            "type": "string",
+            "enum": ["safe", "low", "moderate", "high", "critical"]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["recommended", "alternative", "workaround", "advanced"]
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "tests": {
+      "type": "object",
+      "required": ["fixtures"],
+      "additionalProperties": false,
+      "properties": {
+        "fixtures": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

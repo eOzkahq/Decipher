@@ -1,0 +1,43 @@
+id: docker-port-already-allocated
+
+metadata:
+  tool: docker
+  category: networking
+  version: 1.0.0
+  severity: error
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "Bind for .* failed: port is already allocated"
+    - "address already in use"
+
+diagnosis:
+  title: Host port is already in use
+  cause: >
+    Another running container or local process is already bound to the host port
+    specified in your docker run or compose configuration.
+
+fixes:
+  - title: Map the container to a different host port
+    category: recommended
+    commands:
+      - docker run -p 8081:80 <image>
+    risk: safe
+  - title: Inspect which container is using the port
+    category: alternative
+    commands:
+      - docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}"
+    risk: safe
+
+references:
+  - https://docs.docker.com/engine/network/
+
+tests:
+  fixtures:
+    - fixtures/docker/port-already-allocated.log

@@ -43,7 +43,7 @@ Every error signature lives in its own standalone file under `rules/<tool>/<erro
 
 - Keep regex patterns linear-time (no nested quantifiers that could trigger ReDoS).
 - Provide a clear plain-English cause and safe, copy-pasteable fix commands.
-- Include a matching anonymized log fixture in `tests/fixtures/<tool>/<error-id>.log`.
+- Include a matching anonymized log fixture in `fixtures/<tool>/<error-id>.log`.
 
 ## Setup and checks
 
@@ -72,5 +72,5 @@ All tests and rule validations must pass before a pull request can be merged.
 
 ## Security and test fixtures
 
-- Never commit real tokens, emails, hostnames, or un-anonymized user paths in `tests/fixtures/`.
+- Never commit real tokens, emails, hostnames, or un-anonymized user paths in `fixtures/`.
 - Do not open public issues for security vulnerabilities. Report them privately via [GitHub Security Advisories](https://github.com/eOzkahq/Decipher/security/advisories/new).

@@ -1,0 +1,43 @@
+id: git-detached-head
+
+metadata:
+  tool: git
+  category: branching
+  version: 1.0.0
+  severity: warning
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "You are in 'detached HEAD' state"
+    - "HEAD detached at"
+
+diagnosis:
+  title: Detached HEAD state
+  cause: >
+    You checked out a specific commit hash, tag, or remote-tracking branch directly
+    instead of a local branch. New commits made here are not attached to any branch.
+
+fixes:
+  - title: Create a new branch from the current commit
+    category: recommended
+    commands:
+      - git switch -c my-new-branch
+    risk: safe
+  - title: Return to the main branch
+    category: alternative
+    commands:
+      - git switch main
+    risk: safe
+
+references:
+  - https://git-scm.com/docs/git-switch
+
+tests:
+  fixtures:
+    - fixtures/git/detached-head.log

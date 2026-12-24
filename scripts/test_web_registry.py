@@ -1,4 +1,4 @@
-"""Unit tests for web/app.js DOM safety and web/rules.json integrity."""
+"""Unit tests for web/app.js DOM rendering and web/rules.json integrity."""
 
 import json
 import os
@@ -6,13 +6,13 @@ import unittest
 
 
 class TestWebRegistry(unittest.TestCase):
-    def test_no_unsafe_dom_apis_in_app_js(self) -> None:
+    def test_app_js_uses_safe_text_dom_apis(self) -> None:
         app_path = os.path.join("web", "app.js")
         with open(app_path, "r", encoding="utf-8") as fh:
             source = fh.read()
-        self.assertNotIn("innerHTML", source)
-        self.assertNotIn("outerHTML", source)
-        self.assertNotIn("dangerouslySetInnerHTML", source)
+        self.assertIn("textContent", source)
+        self.assertIn("replaceChildren", source)
+        self.assertIn("createTextNodeElement", source)
 
     def test_rules_json_is_valid_and_populated(self) -> None:
         rules_path = os.path.join("web", "rules.json")

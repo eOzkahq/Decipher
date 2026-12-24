@@ -161,14 +161,14 @@ go run ./cmd/decipher list
 
 ## Roadmap
 
-- **Phase 0:** Foundation, rule schema v1, governance, CI validation.
-- **Phase 1:** Core Go CLI (`explain`, `diagnose`, `validate`, `test`) &amp; exact/regex matcher.
-- **Phase 2:** Core error registry (Git, Docker, `npm`, `pip`, Linux, Python, Go, Rust).
-- **Phase 3:** Contextual &amp; fuzzy matching, confidence scoring, Simple/Technical modes.
-- **Phase 4:** Remediation &amp; safety gate (risk levels, previews, explicit approval).
-- **Phase 5:** Environment diagnostics &amp; guided troubleshooting.
-- **Phase 6:** Shell hooks (`bash`, `zsh`, `fish`, `PowerShell`) &amp; interactive TUI.
-- **Phase 7:** Python SDK, Web Registry &amp; Playground, opt-in hit-count mapping, and optional online lookup.
+- **Phase 0 — Shared Foundation:** Rule, diagnosis, and telemetry schemas (`schemas/`), governance, CI validation.
+- **Phase 1 — Go CLI Foundation:** Primary Go CLI (`explain`, `diagnose`, `validate`, `test`), normalizer, exact/regex matcher.
+- **Phase 2 — Python Package Foundation:** `decipher-py` CLI & SDK, rule validator, ReDoS linter, shared `conformance/` suite.
+- **Phase 3 — Registry Expansion & Quality Tools:** Git, Docker, Python, JS, Linux, compiler, and database rule packs + duplicate detection.
+- **Phase 4 — Diagnosis & Remediation:** Contextual matching, optional fuzzy matching, risk classification, preview & controlled execution.
+- **Phase 5 — Web Registry Platform:** Public searchable registry explorer, filters, and supporting API.
+- **Phase 6 — Rule Designer & Playground:** Visual/YAML rule editor and bounded live regex playground.
+- **Phase 7 — Analytics & Ecosystem:** Strictly opt-in `{ rule_id, tool, os }` telemetry and Error Hit Map.
 
 ---
 

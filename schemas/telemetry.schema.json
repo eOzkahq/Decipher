@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/eOzkahq/Decipher/schemas/telemetry.schema.json",
+  "title": "Decipher Opt-In Telemetry Event v1",
+  "description": "Strict opt-in event payload. Raw logs, file paths, tokens, and unmatched errors are prohibited.",
+  "type": "object",
+  "required": ["rule_id", "tool", "os"],
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "os": {
+      "type": "string",
+      "enum": ["linux", "windows", "macos"]
+    }
+  }
+}

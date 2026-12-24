@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decipher — Universal CLI Error Registry &amp; Playground</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">eOzka Open Source</span>
+        <span class="badge badge-gold">Offline-First &amp; Deterministic</span>
+      </div>
+      <h1>Decipher</h1>
+      <p class="subtitle">
+        Universal CLI / Shell Error Explainer &amp; Fixer Registry. Search verified error signatures or test a new YAML rule right in your browser.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/eOzkahq/Decipher" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/eOzkahq/Decipher/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Add a Rule</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Rule Registry Explorer</h2>
+        <span id="rule-count" class="muted">Loading rules...</span>
+      </div>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Search error message, rule ID, or cause (e.g. detached HEAD, port, fetch first)..." />
+        <select id="tool-filter">
+          <option value="all">All Tools</option>
+        </select>
+      </div>
+      <div id="rules-grid" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Live Regex Playground</h2>
+        <span class="muted">100% client-side — your logs never leave your browser</span>
+      </div>
+      <div class="playground">
+        <label>
+          <span>Pattern (RE2-compatible)</span>
+          <input id="pg-pattern" type="text" placeholder="e.g. Bind for .* failed: port is already allocated" />
+        </label>
+        <label>
+          <span>Anonymized Terminal Log</span>
+          <textarea id="pg-log" rows="4" placeholder="Paste sanitized stderr here..."></textarea>
+        </label>
+        <div id="pg-result" class="pg-status muted">Enter a pattern and log to test.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Built by <a href="https://eozka.com" target="_blank" rel="noopener">eOzka</a> · Licensed under Apache-2.0</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

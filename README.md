@@ -1,8 +1,8 @@
 # Decipher (`eOzkahq/Decipher`)
 
 <p align="center">
-  <strong>Universal CLI / Shell Error Explainer & Fixer Registry</strong><br />
-  <em>Fast, offline-first terminal error matching with plain-English causes and copy-paste fixes — powered by a community-driven YAML rule registry.</em>
+  <strong>Universal CLI / Shell Error Explainer &amp; Fixer Registry</strong><br />
+  <em>Fast, offline-first terminal error matching with plain-English causes and copy-paste fixes — powered by a deterministic YAML rule registry.</em>
 </p>
 
 <p align="center">
@@ -25,29 +25,38 @@
 
 ---
 
-## Why Decipher?
+## Table of Contents
 
-When a command fails in your terminal—Docker, Git, `npm`, `pip`, Linux permissions, or a compiler trace—you shouldn't have to paste private logs into a cloud LLM or dig through 12 forum threads.
-
-**Decipher** is:
-- **Offline-First & Instant:** Runs locally against a deterministic rule registry with zero API latency.
-- **Privacy-Safe:** Your terminal logs, file paths, and tokens never leave your machine.
-- **Zero-Hallucination:** Every explanation and fix is human-reviewed and backed by a test log fixture.
-- **Built for Scale:** Every error signature is a standalone file in `rules/<tool>/<error-id>.yaml`, so contributors can add rules independently with zero merge conflicts.
+1. [Overview](#overview)
+2. [Architecture &amp; Repository Layout](#architecture--repository-layout)
+3. [Rule Specification](#rule-specification)
+4. [Roadmap](#roadmap)
+5. [Contributing](#contributing)
+6. [Security &amp; License](#security--license)
 
 ---
 
-## Architecture
+## Overview
+
+Cryptic terminal errors across Docker, Git, `npm`, `pip`, Linux permissions, and compiler toolchains slow down daily engineering workflows. Sending private stack traces, local paths, or environment output to external cloud services is often neither desirable nor permitted.
+
+**Decipher** solves this locally:
+- **Offline-First &amp; Deterministic:** Matches stderr and terminal logs against a versioned local rule registry with sub-millisecond execution and zero external API dependencies.
+- **Privacy-Preserving:** Terminal output, file paths, and environment variables stay on your machine.
+- **Fixture-Verified:** Every rule is backed by an anonymized terminal log fixture and validated in CI against ReDoS and schema regressions.
+- **Modular Registry:** Each error signature lives in its own standalone file (`rules/<tool>/<error-id>.yaml`), enabling independent rule additions without merge conflicts.
+
+---
+
+## Architecture &amp; Repository Layout
 
 ```mermaid
 flowchart LR
     Term["Terminal / Piped stderr / Shell Hook"] --> CLI["Decipher CLI"]
     CLI --> Engine["Matcher Engine (Regex + Fuzzy)"]
     Registry["rules/<tool>/<error-id>.yaml"] --> Engine
-    Engine --> Out["Plain-English Cause + Copy-Paste Fix"]
+    Engine --> Out["Plain-English Cause + Verified Fix"]
 ```
-
-### Planned Repository Layout
 
 ```text
 Decipher/
@@ -69,16 +78,18 @@ Decipher/
 
 ---
 
-## Example Rule Format
+## Rule Specification
+
+Each signature is defined as a self-contained YAML file under `rules/<tool>/<error-id>.yaml`:
 
 ```yaml
 id: git/detached-head
 tool: git
 title: Detached HEAD State
-pattern: 'You are in ''detached HEAD'' state'
+pattern: "You are in 'detached HEAD' state"
 cause: >
   You checked out a specific commit, tag, or remote branch directly instead of a
-  local branch. New commits here are not attached to any branch.
+  local branch. New commits created here are not attached to any branch.
 fix:
   summary: Create a new branch from your current commit, or switch back to main.
   commands:
@@ -89,21 +100,23 @@ tags: [git, branch, head]
 
 ---
 
-## Contributing (Winter of Code & Open Source)
+## Roadmap
 
-We welcome both first-time and experienced contributors:
-
-- **Beginner PRs:** Add a new error signature in `rules/<tool>/<error-id>.yaml` along with an anonymized sample log in `tests/fixtures/`.
-- **Advanced PRs:** Fuzzy log matching, regex/AST engine optimization, shell hook integration (`zsh`, `bash`, `PowerShell`), TUI mode, and web lookup.
-
-Before picking up an issue, please read [CONTRIBUTING.md](./CONTRIBUTING.md):
-1. Comment on an issue and wait to be assigned (**1 issue at a time**).
-2. Open **1 focused PR per issue** with `Closes #N`.
-3. Never commit real credentials or un-anonymized logs in test fixtures.
+- **`v0.1.0`** — Foundation, rule YAML schema, validator, and core CLI.
+- **`v0.2.0`** — Core rule registry (Git, Docker, `npm`, `pip`, Linux permissions).
+- **`v0.3.0`** — Fuzzy log matching and shell hook integrations (`zsh`, `bash`, `PowerShell`).
+- **`v0.4.0`** — Optional web registry lookup and interactive TUI.
+- **`v1.0.0`** — Production release.
 
 ---
 
-## Security & License
+## Contributing
 
-- **Security:** Do not open public issues for vulnerabilities. Report them privately via [GitHub Security Advisories](https://github.com/eOzkahq/Decipher/security/advisories/new). See [SECURITY.md](./SECURITY.md).
+Contributions are welcome across both the rule registry and the core engine. See [CONTRIBUTING.md](./CONTRIBUTING.md) for issue assignment rules, branch setup, and pull request requirements.
+
+---
+
+## Security &amp; License
+
+- **Security:** Do not open public issues for security vulnerabilities. Report them privately via [GitHub Security Advisories](https://github.com/eOzkahq/Decipher/security/advisories/new). See [SECURITY.md](./SECURITY.md).
 - **License:** Licensed under the [Apache License 2.0](./LICENSE).

@@ -1,5 +1,6 @@
 """Decipher Python SDK & CLI entrypoint."""
 
+from decipher.cli import VERSION, main
 from decipher.loader import load_rules, parse_rule_file
 from decipher.matcher import Decipher, match_rules, to_diagnosis
 from decipher.models import Diagnosis, Fix, Rule
@@ -12,8 +13,6 @@ from decipher.validator import (
     validate_rules_dir,
 )
 
-VERSION = "0.1.0-alpha"
-
 __all__ = [
     "VERSION",
     "Decipher",
@@ -24,6 +23,7 @@ __all__ = [
     "ValidationReport",
     "check_pattern_safety",
     "load_rules",
+    "main",
     "match_rules",
     "normalize",
     "parse_rule_file",
@@ -31,8 +31,3 @@ __all__ = [
     "validate_rule_data",
     "validate_rules_dir",
 ]
-
-
-def main() -> None:
-    """Print the current decipher-py version."""
-    print(f"decipher-py {VERSION}")

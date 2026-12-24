@@ -3,63 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decipher — Universal CLI Error Registry &amp; Playground</title>
+  <title>Decipher — Terminal Errors, Explained Locally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <div class="badge-row">
-        <span class="badge">eOzka Open Source</span>
-        <span class="badge badge-gold">Offline-First &amp; Deterministic</span>
-      </div>
-      <h1>Decipher</h1>
-      <p class="subtitle">
-        Universal CLI / Shell Error Explainer &amp; Fixer Registry. Search verified error signatures or test a new YAML rule right in your browser.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/eOzkahq/Decipher" target="_blank" rel="noopener">GitHub Repository</a>
-        <a class="btn btn-secondary" href="https://github.com/eOzkahq/Decipher/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Add a Rule</a>
-      </div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="brand">DECIPHER <span class="muted">/ eOzka</span></span>
+      <nav class="nav">
+        <a href="https://github.com/eOzkahq/Decipher" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/eOzkahq/Decipher/stargazers" target="_blank" rel="noopener">Star</a>
+        <a href="https://github.com/eOzkahq/Decipher/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Rule Registry Explorer</h2>
-        <span id="rule-count" class="muted">Loading rules...</span>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">OFFLINE-FIRST &middot; APACHE-2.0</p>
+      <h1>Terminal errors, <em>explained locally.</em></h1>
+      <p class="lead">
+        A deterministic CLI and open YAML registry that maps cryptic Git, Docker, npm, pip, and Linux errors to plain-English causes and safe fixes.
+      </p>
+      <div class="install-line">
+        <code>go run ./cmd/decipher explain "You are in 'detached HEAD' state"</code>
       </div>
-      <div class="controls">
-        <input id="search-input" type="search" placeholder="Search error message, rule ID, or cause (e.g. detached HEAD, port, fetch first)..." />
-        <select id="tool-filter">
-          <option value="all">All Tools</option>
-        </select>
-      </div>
-      <div id="rules-grid" class="grid"></div>
     </section>
 
-    <section class="panel">
-      <div class="panel-header">
-        <h2>Live Regex Playground</h2>
-        <span class="muted">100% client-side — your logs never leave your browser</span>
+    <section class="section">
+      <div class="section-head">
+        <h2>01 / Registry</h2>
+        <span id="rule-count" class="muted">Loading...</span>
       </div>
-      <div class="playground">
-        <label>
-          <span>Pattern (RE2-compatible)</span>
-          <input id="pg-pattern" type="text" placeholder="e.g. Bind for .* failed: port is already allocated" />
-        </label>
-        <label>
-          <span>Anonymized Terminal Log</span>
-          <textarea id="pg-log" rows="4" placeholder="Paste sanitized stderr here..."></textarea>
-        </label>
-        <div id="pg-result" class="pg-status muted">Enter a pattern and log to test.</div>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Filter by error, tool, or command..." />
+        <select id="tool-filter">
+          <option value="all">All tools</option>
+        </select>
+      </div>
+      <div id="rules-grid" class="list"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>02 / Pattern Test</h2>
+        <span class="muted">Runs locally in browser</span>
+      </div>
+      <div class="tester">
+        <input id="pg-pattern" type="text" placeholder="Regex pattern (RE2-compatible)" />
+        <textarea id="pg-log" rows="3" placeholder="Paste sanitized stderr..."></textarea>
+        <div id="pg-result" class="pg-status muted">Waiting for pattern and log.</div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <span>Built by <a href="https://eozka.com" target="_blank" rel="noopener">eOzka</a> · Licensed under Apache-2.0</span>
+  <footer class="wrap footer">
+    <span><a href="https://eozka.com" target="_blank" rel="noopener">eOzka</a></span>
+    <span class="muted">Apache-2.0 &middot; Zero telemetry by default</span>
   </footer>
 
   <script src="./app.js"></script>

@@ -1,18 +1,18 @@
 # Contributing to Decipher
 
-Thanks for helping. This page covers how to pick up work and what a pull request needs before it can be merged.
+Thanks for helping. This page covers how to pick up work, set up your local track, and what a pull request needs before it can be merged.
 
 ## Picking up an issue
 
-- Comment on the issue first and wait to be assigned before you start.
-- One assigned issue per person at a time.
-- An assigned issue with no activity for 2 weeks may be reassigned.
+- Comment on the issue first and wait for maintainer confirmation before you start.
+- One claimed issue per person at a time.
+- A claimed issue with no activity or update for 5 days may be reassigned so others can pick it up.
 
 ## Before you start
 
 - Search open issues and pull requests first; someone may already be working on it.
 - If two pull requests fix the same thing, the earlier one gets priority.
-- Open an issue to discuss first before changing the rule YAML schema, matcher engine behavior, or core CLI flags.
+- Open an issue to discuss first before changing `schemas/*.schema.json`, matcher engine behavior, or core CLI flags.
 
 ## Getting the code
 
@@ -41,19 +41,48 @@ Thanks for helping. This page covers how to pick up work and what a pull request
 
 Every error signature lives in its own standalone file under `rules/<tool>/<error-id>.yaml` (for example, `rules/git/detached-head.yaml`).
 
-- Keep regex patterns linear-time (no nested quantifiers that could trigger ReDoS).
-- Provide a clear plain-English cause and safe, copy-pasteable fix commands.
+- Keep regex patterns RE2-portable and linear-time (no lookarounds `(?=...)`, backreferences `\1`, or nested quantifiers).
+- Provide a clear plain-English cause and safe, copy-pasteable fix commands with accurate `risk` levels.
 - Include a matching anonymized log fixture in `fixtures/<tool>/<error-id>.log`.
 
 ## Setup and checks
 
-Run the same checks that CI runs before opening a pull request:
+You only need the toolchain for the track you are modifying:
 
-```bash
-go test ./...
-```
+- **Go CLI (`cmd/`, `internal/`, or `rules/`):**
 
-All tests and rule validations must pass before a pull request can be merged.
+  ```bash
+  go test -v ./...
+  go build ./cmd/decipher
+  ```
+
+- **Python (`python/` or rule validation):**
+
+  ```bash
+  pip install pyyaml jsonschema
+  python -m unittest discover -s python/tests -v
+  ```
+
+- **TypeScript (`ts/`, Node 22+):**
+
+  ```bash
+  node --experimental-strip-types --test ts/tests/*.test.ts
+  ```
+
+- **Rust (`rust/`):**
+
+  ```bash
+  cd rust && cargo test
+  ```
+
+- **Web Registry (`web/`, `scripts/`):**
+
+  ```bash
+  python scripts/build-web-index.py
+  python -m unittest scripts/test_web_registry.py
+  ```
+
+All relevant tests and rule validations must pass before a pull request can be merged.
 
 ## Pull requests
 

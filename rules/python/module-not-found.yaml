@@ -1,0 +1,45 @@
+id: python-module-not-found
+
+metadata:
+  tool: python
+  category: imports
+  version: 1.0.0
+  severity: error
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "ModuleNotFoundError: No module named"
+
+diagnosis:
+  title: Python module not found
+  cause: >
+    The Python interpreter running your code cannot find the imported package.
+    This often happens when the package was installed into a different
+    interpreter, or when the project virtual environment is not activated.
+
+fixes:
+  - title: Verify the active interpreter and its pip
+    category: recommended
+    commands:
+      - which python
+      - python -m pip --version
+    risk: safe
+  - title: Install the package into the active interpreter
+    category: alternative
+    commands:
+      - python -m pip install <package>
+    risk: low
+
+references:
+  - https://docs.python.org/3/library/venv.html
+  - https://pip.pypa.io/en/stable/user_guide/
+
+tests:
+  fixtures:
+    - fixtures/python/module-not-found.log

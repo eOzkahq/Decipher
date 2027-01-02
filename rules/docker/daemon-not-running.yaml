@@ -1,0 +1,54 @@
+id: docker-daemon-not-running
+
+metadata:
+  tool: docker
+  category: daemon
+  version: 1.0.0
+  severity: error
+
+compatibility:
+  platforms:
+    - linux
+    - windows
+    - macos
+
+match:
+  patterns:
+    - "Cannot connect to the Docker daemon"
+    - "Is the docker daemon running"
+
+diagnosis:
+  title: Docker daemon is not running
+  cause: >
+    The Docker client cannot reach the Docker daemon because the Docker service
+    is stopped, Docker Desktop has not been started, or the configured daemon
+    socket or host is unreachable.
+
+fixes:
+  - title: Start the Docker service on Linux
+    category: recommended
+    commands:
+      - sudo systemctl start docker
+    risk: low
+  - title: Start Docker Desktop on macOS
+    category: alternative
+    commands:
+      - open -a Docker
+    risk: safe
+  - title: Start Docker Desktop on Windows
+    category: alternative
+    commands:
+      - Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+    risk: safe
+  - title: Verify the Docker daemon is reachable
+    category: alternative
+    commands:
+      - docker info
+    risk: safe
+
+references:
+  - https://docs.docker.com/engine/daemon/troubleshoot/
+
+tests:
+  fixtures:
+    - fixtures/docker/daemon-not-running.log
